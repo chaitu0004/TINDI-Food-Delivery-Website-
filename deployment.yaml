@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swiggy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: swiggy
+          image: 424969139457.dkr.ecr.ap-south-1.amazonaws.com/swiggy:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8083
